@@ -1,6 +1,6 @@
 import logging
 
-from odoo import fields, models
+from odoo import _, fields, models
 
 _logger = logging.getLogger(__name__)
 
@@ -13,19 +13,14 @@ class ResPartner(models.Model):
         ondelete={"sale": "set default"},
     )
 
-    def get_address_default_type(self):
-        """Add new order type."""
-        res = super().get_address_default_type()
-        res.add("sale")
-        return res
+    @property
+    def _complete_name_displayed_types(self):
+        return super()._complete_name_displayed_types + ("sale",)
 
-    def _get_name(self):
-        partner = self
-        name = super(self)._get_name()
-        if partner.company_name or partner.parent_id:
-            if not partner.name and partner.type in ["sale"]:
-                name += " " + dict(self.fields_get(["type"])["type"]["selection"])[partner.type]
-        return name
+    def _compute_type_address_label(self):
+        super()._compute_type_address_label()
+        for partner in self.filtered(lambda p: p.type == "sale"):
+            partner.type_address_label = self.env._("Sale Contact Address")
 
     def _avatar_get_placeholder_path(self):
         if self.type == "sale":
