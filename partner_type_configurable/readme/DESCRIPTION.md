@@ -1,0 +1,1 @@
+Add configurable values to the partner address type selection.

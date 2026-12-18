@@ -1,0 +1,1 @@
+Adds new partner type sale contact address.
