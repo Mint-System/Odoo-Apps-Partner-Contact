@@ -1,0 +1,12 @@
+- Go to Contacts > Configuration > Address Types
+- Add a new line with name "Warehouse" and code "warehouse", keep "Show in Display Name" checked
+- Open the Azure Interior contact
+- Under the Contacts & Addresses tab add a new address
+- The type options show the built-in types (Contact, Invoice, Delivery, Other, Sale Contact Address) and "Warehouse"
+- Select "Warehouse", leave the name empty and save
+- The address is shown as "Azure Interior, Warehouse"
+- Go back to Address Types and try to change the code of "Warehouse"
+- An error "This type is still used by contacts." is shown
+- Try to delete "Warehouse"; the same error is shown
+- Try to add a type with code "invoice"; an error says it is already a built-in type
+- Try to add a type with code "my-type"; an error says only letters, digits and '_' are allowed

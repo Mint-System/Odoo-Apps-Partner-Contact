@@ -11,7 +11,15 @@
     "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "depends": ["contacts", "partner_type_sale"],
-    "data": [],
+    "data": [
+        "security/ir.access.csv",
+        "views/res_partner_type.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "partner_type_configurable/static/src/js/partner_type_cache_service.js",
+        ],
+    },
     "installable": True,
     "application": False,
     "auto_install": False,

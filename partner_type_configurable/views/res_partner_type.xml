@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_partner_type_list_view" model="ir.ui.view">
+        <field name="name">partner_type_configurable.res_partner_type_list_view</field>
+        <field name="model">res.partner.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+                <field name="code" />
+                <field name="show_in_name" />
+            </list>
+        </field>
+    </record>
+
+    <record id="res_partner_type_action" model="ir.actions.act_window">
+        <field name="name">Address Types</field>
+        <field name="res_model">res.partner.type</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem
+        id="res_partner_type_menu"
+        action="res_partner_type_action"
+        parent="contacts.res_partner_menu_config"
+        sequence="5"
+    />
+</odoo>
