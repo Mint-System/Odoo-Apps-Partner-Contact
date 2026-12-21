@@ -1,0 +1,3 @@
+- Open Contacts app and create a new contact without a company.
+- Under the name, a new field Secondary Name is shown, where the secondary name for the contact can be set.
+- Set a company on the contact: the field Secondary Name is hidden.

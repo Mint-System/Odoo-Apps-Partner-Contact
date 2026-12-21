@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_partner_simple_form" model="ir.ui.view">
+        <field name="name">partner_secondary_name.view_partner_simple_form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_simple_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//h1[field[@name='name']]" position="after">
+                <h3 class="w-md-50">
+                    <field
+                        class="text-break d-block"
+                        name="name2"
+                        placeholder="Secondary Name..."
+                        invisible="parent_id"
+                    />
+                </h3>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">partner_secondary_name.view_partner_form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+       <field name="arch" type="xml">
+           <xpath expr="//sheet//h1[field[@name='name']]" position="after">
+               <h3 class="w-md-50">
+                    <field
+                        class="text-break d-block"
+                        name="name2"
+                        placeholder="Secondary Name..."
+                        invisible="parent_id"
+                    />
+               </h3>
+            </xpath>
+        </field>
+    </record>
+</odoo>
